@@ -26,6 +26,7 @@ in PHP: the same two endpoints, in the same order, rounded the same way.
 ## Features
 
 * The day's rates for any base the dataset carries -- 200 and more fiat currencies
+* ISO 4217's 155 active currencies, to ask for every real currency and nothing else
 * jsDelivr first, the dataset's Cloudflare Pages mirror second, as its README asks
 * The European Central Bank's reference rates for about thirty currencies, crossed to your base
 * Each later source asked only for what the ones before it did not have
@@ -90,6 +91,27 @@ rate that is not a positive number are left out wherever a snapshot is made.
 `from_array()` gives null for anything that is not one, so a corrupted
 option reads as "no rates", never as a fatal error.
 
+## Every currency
+
+The free dataset carries more than currencies: crypto coins, precious
+metals and money long withdrawn (the franc, the mark). `Iso4217` is the
+money people are paid in today -- ISO 4217's 155 active currencies, without
+the funds, metals and testing codes -- each with an English name and the
+country whose flag stands for it. Ask for those when "every currency" is
+meant; one file answers for all of them:
+
+```php
+use SugarCommerce\ExchangeRates\Iso4217;
+
+$all = Rates::fetch( 'GBP', Iso4217::codes(), [ new CurrencyApi(), new Ecb() ] );
+
+Iso4217::has( 'BTC' );          // false
+Iso4217::only( [ 'usd', 'xau' ] ); // [ 'USD' ]
+Iso4217::name( 'BRL' );         // 'Brazilian Real' -- for a fallback; show the visitor's own language where you can
+Iso4217::country( 'EUR' );      // 'EU': the flag; a shared currency is flagged by one of its countries
+Iso4217::issued_by( 'IR' );     // 'IRR'
+```
+
 ## The providers
 
 | Class | What | Base |
@@ -144,6 +166,7 @@ A plugin using this should say so to its users, and when.
 
 * `src/Snapshot.php`: the rates, their dates, and everything done with them.
 * `src/Rates.php`: asking providers in turn, and the rounding.
+* `src/Iso4217.php`: the active currencies, their names and flags.
 * `src/Provider.php` and `src/Providers/`: the interface, the two free
   sources, and `Source`, the keyless GET they share.
 
