@@ -32,8 +32,14 @@ use WP_Error;
  */
 class Ecb extends Source {
 
+	/**
+	 * The source's id: part of its cache keys and error codes.
+	 */
 	protected const string ID = 'ecb';
 
+	/**
+	 * The source's name, for error messages.
+	 */
 	protected const string NAME = 'European Central Bank';
 
 	/**

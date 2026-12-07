@@ -27,6 +27,9 @@ use WP_Error;
  */
 abstract class Source extends Service implements Provider {
 
+	/**
+	 * The family every exchange-rate source's cache keys start with.
+	 */
 	protected const string CACHE_GROUP = 'exchangerates';
 
 	/**
@@ -53,6 +56,7 @@ abstract class Source extends Service implements Provider {
 	 * @param string $accept What it is.
 	 *
 	 * @return array{status: int, body: string, data: mixed}|WP_Error
+	 * @since 1.0.0
 	 */
 	protected function get( string $url, string $accept ): array|WP_Error {
 		return $this->request(
@@ -75,6 +79,7 @@ abstract class Source extends Service implements Provider {
 	 * @param int    $status Its status.
 	 *
 	 * @return WP_Error
+	 * @since 1.0.0
 	 */
 	protected function bad_status( string $url, int $status ): WP_Error {
 		return $this->error(

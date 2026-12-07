@@ -32,8 +32,14 @@ use WP_Error;
  */
 class CurrencyApi extends Source {
 
+	/**
+	 * The source's id: part of its cache keys and error codes.
+	 */
 	protected const string ID = 'currency_api';
 
+	/**
+	 * The source's name, for error messages.
+	 */
 	protected const string NAME = 'Currency API';
 
 	/**
@@ -90,6 +96,7 @@ class CurrencyApi extends Source {
 	 * @param string   $source What to call it.
 	 *
 	 * @return Snapshot|WP_Error
+	 * @since 1.0.0
 	 */
 	private function read( string $url, string $base, array $codes, string $source ): Snapshot|WP_Error {
 		$response = $this->get( $url, 'application/json' );

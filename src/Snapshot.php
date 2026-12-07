@@ -335,6 +335,7 @@ final readonly class Snapshot {
 	 * @param string $code Any case, any surrounding space.
 	 *
 	 * @return string Three upper-case letters, or '' for anything else.
+	 * @since 1.0.0
 	 */
 	private static function code( string $code ): string {
 		$code = strtoupper( trim( $code ) );
@@ -348,6 +349,7 @@ final readonly class Snapshot {
 	 * @param array $codes Codes.
 	 *
 	 * @return string[]
+	 * @since 1.0.0
 	 */
 	private static function codes_of( array $codes ): array {
 		return array_values( array_filter( array_map( static fn( $code ): string => self::code( (string) $code ), $codes ) ) );
@@ -359,6 +361,7 @@ final readonly class Snapshot {
 	 * @param string $date The value.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private static function is_date( string $date ): bool {
 		return 1 === preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date );
