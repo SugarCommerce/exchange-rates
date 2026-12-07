@@ -47,7 +47,7 @@ class CurrencyApi extends Source {
 	 * @var array<string, string>
 	 */
 	public const array ENDPOINTS = array(
-		'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/{base}.min.json' => 'currency-api (jsDelivr)',
+		'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/{base}.min.json' => 'currency-api (jsDelivr)', // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- An exchange-rate API asked from the server, not a script or style.
 		'https://latest.currency-api.pages.dev/v1/currencies/{base}.min.json' => 'currency-api (Cloudflare Pages)',
 	);
 
