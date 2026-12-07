@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\ExchangeRates;
 
 /**
- * Class Snapshot
- *
  * What one base currency was worth in others, and when each was last known.
  *
  * A rate is "1 base = rate × code": with a GBP base, `USD => 1.27` is one

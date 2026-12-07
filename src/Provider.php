@@ -15,8 +15,6 @@ namespace SugarCommerce\ExchangeRates;
 use WP_Error;
 
 /**
- * Interface Provider
- *
  * A source of exchange rates: the two this package ships, or a paid API a
  * shop brings (Open Exchange Rates, Fixer, its bank's own feed).
  *

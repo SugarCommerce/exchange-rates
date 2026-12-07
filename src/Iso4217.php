@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\ExchangeRates;
 
 /**
- * Class Iso4217
- *
  * The money people are paid in today: ISO 4217's active currencies, 155 of
  * them, each with its English name and the country whose flag stands for
  * it. What to ask a provider for when "every currency" is meant --

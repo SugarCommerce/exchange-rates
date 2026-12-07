@@ -17,8 +17,6 @@ use SugarCommerce\ExchangeRates\Snapshot;
 use WP_Error;
 
 /**
- * Class CurrencyApi
- *
  * The free `@fawazahmed0/currency-api` dataset (CC0, republished daily,
  * https://github.com/fawazahmed0/exchange-api): one public JSON file per
  * base currency, on jsDelivr's CDN, and -- as the dataset's README asks

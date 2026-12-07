@@ -17,8 +17,6 @@ use SugarCommerce\Network\Remote\Service;
 use WP_Error;
 
 /**
- * Class Source
- *
  * What the free, keyless sources share: no key, no cache of their own (the
  * caller keeps the snapshot), and one plain GET of a public file with a
  * short timeout and nothing about the site in it.

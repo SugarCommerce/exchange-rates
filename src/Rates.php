@@ -15,8 +15,6 @@ namespace SugarCommerce\ExchangeRates;
 use WP_Error;
 
 /**
- * Class Rates
- *
  * Asking providers in turn until every currency has a rate.
  *
  * @since 1.0.0

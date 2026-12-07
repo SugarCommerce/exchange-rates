@@ -17,8 +17,6 @@ use SugarCommerce\ExchangeRates\Snapshot;
 use WP_Error;
 
 /**
- * Class Ecb
- *
  * The European Central Bank's euro foreign exchange reference rates
  * (https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html):
  * about thirty currencies against the euro, published each working day
