@@ -157,6 +157,27 @@ final class SnapshotTest extends TestCase {
 		$this->assertTrue( $snapshot->fresh( 7 )->is_empty() );
 	}
 
+	public function test_fresh_leaves_out_a_rate_dated_in_the_future(): void {
+		$now      = (int) strtotime( '2026-12-08 13:00:00 UTC' );
+		$snapshot = new Snapshot(
+			'GBP',
+			array(
+				'USD' => 1.27,
+				'EUR' => 1.18,
+				'JPY' => 192.5,
+			),
+			array(
+				'USD' => '2099-01-01',
+				'EUR' => '2026-12-09',
+				'JPY' => '2026-12-10',
+			)
+		);
+
+		// Tomorrow's date is today's somewhere; a later one is a mistake,
+		// and would keep its rate for as long as it was wrong by.
+		$this->assertSame( array( 'EUR' ), $snapshot->fresh( 7, $now )->codes() );
+	}
+
 	public function test_moved_names_rates_that_jumped(): void {
 		$today = new Snapshot(
 			'GBP',

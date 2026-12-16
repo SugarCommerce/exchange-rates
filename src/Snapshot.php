@@ -271,7 +271,8 @@ final readonly class Snapshot {
 	 * Only the rates no older than a number of days.
 	 *
 	 * Days are counted on UTC calendar dates: a rate dated yesterday is a
-	 * day old all of today. A rate with no date is never fresh.
+	 * day old all of today. A rate with no date is never fresh, nor is one
+	 * dated after tomorrow: a date that wrong would keep it for ever.
 	 *
 	 * @since 1.0.0
 	 *
@@ -283,10 +284,11 @@ final readonly class Snapshot {
 	public function fresh( int $days, ?int $now = null ): Snapshot {
 		$today  = gmdate( 'Y-m-d', $now ?? time() );
 		$oldest = gmdate( 'Y-m-d', (int) strtotime( $today . ' 00:00:00 UTC' ) - max( 0, $days ) * 86400 );
+		$newest = gmdate( 'Y-m-d', (int) strtotime( $today . ' 00:00:00 UTC' ) + 86400 );
 		$keep   = array();
 
 		foreach ( $this->rates as $code => $rate ) {
-			if ( isset( $this->dates[ $code ] ) && $this->dates[ $code ] >= $oldest ) {
+			if ( isset( $this->dates[ $code ] ) && $this->dates[ $code ] >= $oldest && $this->dates[ $code ] <= $newest ) {
 				$keep[ $code ] = $rate;
 			}
 		}
