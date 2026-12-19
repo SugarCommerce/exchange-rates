@@ -1,6 +1,6 @@
 {
     "name": "sugarcommerce/exchange-rates",
-    "description": "Daily exchange rates for a WordPress shop, fetched on the server: the free currency-api dataset on jsDelivr and its mirror, the European Central Bank's reference rates behind them, or a provider of your own -- as one snapshot that keeps each rate's date, carries the last good rates forward and sets aside a rate that jumped.",
+    "description": "Daily currency exchange rates for WordPress shops.",
     "homepage": "https://github.com/SugarCommerce/exchange-rates",
     "type": "library",
     "license": "GPL-2.0-or-later",
